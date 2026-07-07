@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ragasgroups.com/sitemap.xml
+Sitemap: https://ragasgroups.com/sitemap.xml
