@@ -60,40 +60,12 @@ RagasGroups/
 
 ---
 
-## 💻 Local Development & Setup
+## 🚀 Deployment & Hosting
 
-Since this project consists of static files, it has no compile-time dependencies. You can run it locally using any basic web server.
+The Ragas Groups portal is deployed as a high-performance static web application:
 
-### Option A: VS Code Live Server (Recommended)
-1. Open the project folder in VS Code.
-2. Install the **Live Server** extension (by Ritwick Dey).
-3. Click the **Go Live** button in the bottom right status bar.
+1. **Hosting Infrastructure**: The site is hosted on a secure static web server/CDN network to ensure ultra-low latency, maximum uptime, and global delivery.
+2. **Canonical Domain Routing**: Custom DNS configurations map request traffic for `ragasgroups.com` and `www.ragasgroups.com` directly to the deployment host.
+3. **SSL/TLS Security**: The deployment enforces HTTPS with automated SSL certificate renewal to guarantee safe and encrypted connections.
+4. **SEO Verification**: Production configuration includes deployment of the [sitemap.xml](file:///c:/Projects/RagasGroups/sitemap.xml) and [robots.txt](file:///c:/Projects/RagasGroups/robots.txt) at the root level, facilitating search engine crawlers to discover and index site content accurately.
 
-### Option B: Node.js (via `http-server`)
-If you have Node.js installed, you can spin up a local development server using `npx`:
-```bash
-# Run from the root directory of the project
-npx http-server . -p 8080
-```
-Then visit `http://localhost:8080` in your web browser.
-
-### Option C: Python HTTP Server
-If you have Python installed:
-```bash
-# Run from the root directory of the project
-python -m http.server 8080
-```
-Then visit `http://localhost:8080` in your web browser.
-
----
-
-## 🚀 Deployment Guide
-
-To deploy the website to a production environment:
-
-1. **Static Hosting**: Upload all files to a static hosting provider of your choice, such as:
-   - [Vercel](https://vercel.com/) (Import repo -> Deploy)
-   - [Netlify](https://www.netlify.com/) (Drag and drop the folder, or connect via Git)
-   - [GitHub Pages](https://pages.github.com/) (Configure your repository settings to host from the main branch)
-2. **Domain Mapping**: Ensure the final deployment URL is mapped to the main domain `https://www.ragasgroups.com` or custom CNAME to match the canonical tags in the HTML files.
-3. **Verify SEO Assets**: Confirm `sitemap.xml` and `robots.txt` are accessible from the root domain path (e.g., `https://ragasgroups.com/sitemap.xml`).
