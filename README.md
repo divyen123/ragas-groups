@@ -62,10 +62,11 @@ RagasGroups/
 
 ## 🚀 Deployment & Hosting
 
-The Ragas Groups portal is deployed as a high-performance static web application:
+The Ragas Groups portal is deployed as a high-performance static web application on **[Vercel](https://vercel.com/)**:
 
-1. **Hosting Infrastructure**: The site is hosted on a secure static web server/CDN network to ensure ultra-low latency, maximum uptime, and global delivery.
-2. **Canonical Domain Routing**: Custom DNS configurations map request traffic for `ragasgroups.com` and `www.ragasgroups.com` directly to the deployment host.
-3. **SSL/TLS Security**: The deployment enforces HTTPS with automated SSL certificate renewal to guarantee safe and encrypted connections.
-4. **SEO Verification**: Production configuration includes deployment of the [sitemap.xml](file:///c:/Projects/RagasGroups/sitemap.xml) and [robots.txt](file:///c:/Projects/RagasGroups/robots.txt) at the root level, facilitating search engine crawlers to discover and index site content accurately.
+1. **Platform**: Hosted and deployed via **Vercel**, leveraging its global Edge Network and CDN for ultra-low latency, automatic scaling, and near-zero downtime.
+2. **Continuous Deployment**: The repository is connected to Vercel for seamless Git-based deployments — every push to `main` triggers an automatic production build and release.
+3. **Custom Domain Routing**: DNS records for `ragasgroups.com` and `www.ragasgroups.com` are configured to point to the Vercel deployment.
+4. **SSL/TLS Security**: Vercel provisions and auto-renews SSL certificates, enforcing HTTPS across all routes.
+5. **SEO Verification**: Production deployment includes [sitemap.xml](sitemap.xml) and [robots.txt](robots.txt) at the root level, enabling search engine crawlers to discover and index site content accurately.
 
