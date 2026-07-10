@@ -737,10 +737,6 @@ body {
     transform: none;
 }
 
-.form-honey {
-    display: none;
-}
-
 .form-status {
     display: none;
     margin-top: -0.6rem;

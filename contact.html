@@ -39,10 +39,7 @@
                 <p>Have questions about Ragas Shipping or Ragas Aerospace? Fill out the form below and our team will get back to you shortly.</p>
             </div>
             
-            <form id="contact-form" class="contact-form" action="https://formsubmit.co/info@ragasgroups.com" method="POST">
-                <input type="hidden" name="_subject" value="New Ragas Groups Website Inquiry">
-                <input type="hidden" name="_template" value="table">
-                <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off">
+            <form id="contact-form" class="contact-form">
                 <!-- Name input -->
                 <div class="form-group">
                     <label for="name">Name</label>
@@ -99,16 +96,50 @@
             </div>
         </div>
     </footer>
-    <!-- Form processing javascript for submit feedback before FormSubmit handles delivery -->
+    <!-- Form processing javascript for Resend email delivery -->
     <script>
-        document.getElementById('contact-form').addEventListener('submit', function() {
-            const submitButton = this.querySelector('.submit-button');
+        document.getElementById('contact-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const form = this;
+            const submitButton = form.querySelector('.submit-button');
             const statusMessage = document.getElementById('form-status');
+            const defaultButtonText = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+            const payload = {
+                name: form.name.value.trim(),
+                email: form.email.value.trim(),
+                message: form.message.value.trim()
+            };
 
             statusMessage.textContent = 'Sending message...';
             statusMessage.className = 'form-status is-visible';
             submitButton.disabled = true;
             submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(result.message || 'Unable to send message right now.');
+                }
+
+                statusMessage.textContent = result.message || 'Message sent successfully.';
+                form.reset();
+            } catch (error) {
+                statusMessage.textContent = error.message || 'Unable to send message right now. Please try again.';
+                statusMessage.classList.add('is-error');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.innerHTML = defaultButtonText;
+            }
         });
     </script>
 </body>
