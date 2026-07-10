@@ -737,8 +737,7 @@ body {
     transform: none;
 }
 
-.form-honey,
-.form-submit-frame {
+.form-honey {
     display: none;
 }
 

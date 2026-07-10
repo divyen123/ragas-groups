@@ -39,11 +39,9 @@
                 <p>Have questions about Ragas Shipping or Ragas Aerospace? Fill out the form below and our team will get back to you shortly.</p>
             </div>
             
-            <iframe name="contact-submit-frame" class="form-submit-frame" title="Contact form submission"></iframe>
-            <form id="contact-form" class="contact-form" action="https://formsubmit.co/info@ragasgroups.com" method="POST" target="contact-submit-frame">
+            <form id="contact-form" class="contact-form" action="https://formsubmit.co/info@ragasgroups.com" method="POST">
                 <input type="hidden" name="_subject" value="New Ragas Groups Website Inquiry">
                 <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_captcha" value="false">
                 <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off">
                 <!-- Name input -->
                 <div class="form-group">
@@ -101,25 +99,16 @@
             </div>
         </div>
     </footer>
-    <!-- Form processing javascript for email delivery without leaving the page -->
+    <!-- Form processing javascript for submit feedback before FormSubmit handles delivery -->
     <script>
         document.getElementById('contact-form').addEventListener('submit', function() {
-            const form = this;
-            const submitButton = form.querySelector('.submit-button');
+            const submitButton = this.querySelector('.submit-button');
             const statusMessage = document.getElementById('form-status');
-            const defaultButtonText = '<i class="fa-solid fa-paper-plane"></i> Send Message';
 
             statusMessage.textContent = 'Sending message...';
             statusMessage.className = 'form-status is-visible';
             submitButton.disabled = true;
             submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
-
-            window.setTimeout(function() {
-                statusMessage.textContent = 'Message sent successfully.';
-                submitButton.disabled = false;
-                submitButton.innerHTML = defaultButtonText;
-                form.reset();
-            }, 1200);
         });
     </script>
 </body>
