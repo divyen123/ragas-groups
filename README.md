@@ -75,7 +75,7 @@ The Ragas Groups portal is deployed as a high-performance static web application
 
 ### Contact Form Email Setup
 
-The contact form sends email through `api/contact.js`. Configure these Vercel environment variables before testing production delivery:
+The contact form sends email through `api/contact.js`.
 
 - `RESEND_API_KEY`: Resend API key for the project.
 - `RESEND_FROM_EMAIL`: Optional sender, for example `Ragas Groups <noreply@ragasgroups.com>`. The sender domain must be verified in Resend.
